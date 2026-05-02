@@ -1,0 +1,20 @@
+{
+  "name": "sonic-wave",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "基于 SolidJS 的网页合成系统，支持 Web Audio API 多振荡器、实时频谱分析、AudioWorklet 高性能信号处理和 IndexedDB 存储",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "solid-js": "^1.8.0",
+    "idb": "^8.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vite-plugin-solid": "^2.8.0"
+  }
+}
