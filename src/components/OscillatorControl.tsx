@@ -124,7 +124,6 @@ const OscillatorControl: Component<OscillatorControlProps> = (props) => {
                   <select
                     value={osc.type}
                     onChange={(e) => updateOscillatorType(osc.id, e.currentTarget.value as OscillatorType)}
-                    disabled={!osc.isActive}
                   >
                     <For each={oscillatorTypeOptions}>
                       {(type) => (
@@ -146,7 +145,6 @@ const OscillatorControl: Component<OscillatorControlProps> = (props) => {
                   max="20000"
                   value={osc.frequency}
                   onInput={(e) => updateOscillatorFrequency(osc.id, parseFloat(e.currentTarget.value))}
-                  disabled={!osc.isActive}
                 />
               </div>
               
@@ -161,7 +159,6 @@ const OscillatorControl: Component<OscillatorControlProps> = (props) => {
                   max="1200"
                   value={osc.detune}
                   onInput={(e) => updateOscillatorDetune(osc.id, parseFloat(e.currentTarget.value))}
-                  disabled={!osc.isActive}
                 />
               </div>
               
@@ -176,7 +173,6 @@ const OscillatorControl: Component<OscillatorControlProps> = (props) => {
                   max="100"
                   value={osc.gain * 100}
                   onInput={(e) => updateOscillatorGain(osc.id, parseFloat(e.currentTarget.value) / 100)}
-                  disabled={!osc.isActive}
                 />
               </div>
             </div>

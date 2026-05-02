@@ -65,17 +65,23 @@ export class Oscillator {
   stop(): void {
     if (!this._config.isActive) return;
     
-    // 平滑淡出
-    this.gainNode.gain.setValueAtTime(this._config.gain, this.ctx.currentTime);
+    this._config.isActive = false;
+    
+    const originalGain = this._config.gain;
+    
+    this.gainNode.gain.setValueAtTime(originalGain, this.ctx.currentTime);
     this.gainNode.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.01);
     
     setTimeout(() => {
       if (this.oscillator) {
-        this.oscillator.stop();
+        try {
+          this.oscillator.stop();
+        } catch (e) {
+          // 振荡器可能已经停止
+        }
         this.oscillator.disconnect();
         this.oscillator = null;
       }
-      this._config.isActive = false;
     }, 15);
   }
   
